@@ -11,7 +11,7 @@ import {
   Loader2,
   type LucideIcon,
 } from "lucide-react"
-import { useCachedEvents, useCachedCommunities, useCachedMembersLeadership } from "@/lib/cache/data-cache"
+import { useCachedEvents, useCachedCommunities, useCachedMembersLeadership, type ClubEvent } from "@/lib/cache/data-cache"
 import SpotlightCard from '../ui/spotlight-card';
 import BorderGlow from '../ui/BorderGlow';
 import ElectricBorder from "../shared/ElectricBorder"
@@ -38,9 +38,7 @@ function formatDate(dateStr: string) {
 function EventsPreview() {
   const sectionRef = useRef<HTMLElement>(null)
   const cachedEvents = useCachedEvents()
-  const [events, setEvents] = useState<{ _id: string; title: string; date: string; image?: string; images?: string[]; location?: string; time?: string }[]>(
-    cachedEvents.upcoming?.events ?? []
-  )
+  const [events, setEvents] = useState<ClubEvent[]>(cachedEvents.upcoming?.events ?? [])
   const [loading, setLoading] = useState(!cachedEvents.upcoming)
   const [loadingId, setLoadingId] = useState<string | null>(null)
 

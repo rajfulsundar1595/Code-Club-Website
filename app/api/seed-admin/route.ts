@@ -11,10 +11,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  await connectDB();
+  const email = process.env.ADMIN_EMAIL;
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password) {
+    return NextResponse.json(
+      { error: "ADMIN_EMAIL and ADMIN_PASSWORD must be configured before seeding." },
+      { status: 500 },
+    );
+  }
 
-  const email = process.env.ADMIN_EMAIL ;
-  const password = process.env.ADMIN_PASSWORD ;
+  await connectDB();
 
   const existing = await Admin.findOne({ email });
   if (existing) {
