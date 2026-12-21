@@ -33,6 +33,7 @@ export type Member = {
   department: string
   image: string
   isHead: boolean
+  isCoreLeader?: boolean
 }
 
 export type Community = {
@@ -58,6 +59,8 @@ export type ClubEvent = {
   location?: string
   googleFormLink?: string
   time?: string
+  registrationStartTime?: string | null
+  registrationCloseTime?: string | null
 }
 
 export type EventsPage = {

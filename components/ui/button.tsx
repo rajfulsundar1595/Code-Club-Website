@@ -28,6 +28,19 @@ const sizeClasses: Record<ButtonSize, string> = {
   icon: "h-9 w-9",
 }
 
+export function buttonVariants({
+  variant = "default",
+  size = "default",
+}: { variant?: ButtonVariant; size?: ButtonSize } = {}): string {
+  return clsx(
+    "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    "disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+    variantClasses[variant],
+    sizeClasses[size],
+  )
+}
+
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "default", size = "default", asChild, children, ...props }, ref) => {
     const cls = clsx(
